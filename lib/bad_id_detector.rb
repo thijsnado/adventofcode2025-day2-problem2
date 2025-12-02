@@ -24,8 +24,11 @@ class BadIdDetector
           end
         end
 
-      unique_chunked_array = chunked_array.uniq
-      return true if unique_chunked_array != chunked_array && unique_chunked_array.count == 1
+      all_unique = chunked_array.each.with_index.all? do |chunk, index|
+        index == 0 ? true : chunk == chunked_array[index - 1]
+      end
+
+      return true if all_unique
 
       modulo -= 1
     end
