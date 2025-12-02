@@ -9,7 +9,7 @@ RSpec.describe BadIdCounter do
 824824821-824824827,2121212118-2121212124"
       counter = described_class.new(ranges_string)
 
-      expect(counter.count).to eq(1227775554)
+      expect(counter.count).to eq(4174379265)
     end
   end
 end
