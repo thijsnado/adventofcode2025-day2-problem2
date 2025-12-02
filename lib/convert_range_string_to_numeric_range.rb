@@ -1,12 +1,12 @@
 class ConvertRangeStringToNumericRange
-  attr_reader :string_range
+  attr_reader :range_string
 
-  def initialize(string_range)
-    @string_range = string_range
+  def initialize(range_string)
+    @range_string = range_string
   end
 
   def range
-    first, last = string_range.split("-").map(&:to_i)
+    first, last = range_string.split("-").map(&:to_i)
 
     first..last
   end
